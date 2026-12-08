@@ -2208,3 +2208,43 @@ body.dark .project-tag {
         min-width: 0
     }
 }
+
+
+/* =====================================================
+   Лабораторная №13. Поиск
+   ===================================================== */
+.project-search-box {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    margin-bottom: 1.2rem;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700
+}
+
+.project-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem
+}
+
+.project-search-row input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    padding: .85rem 1rem;
+    background: #fafaff;
+    color: var(--ink);
+    font-size: .9rem
+}
+
+.project-search-row input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px
+}
+
+body.dark .project-search-row input {
+    background: #1f2031
+}

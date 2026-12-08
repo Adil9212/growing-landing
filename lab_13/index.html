@@ -113,8 +113,16 @@
         <div class="section-heading">
             <div><p class="section-label">03 / Портфолио</p>
                 <h2>Избранные <em>проекты.</em></h2></div>
-            <p class="section-intro">Карточки создаёт JavaScript из массива проектов. Выберите категорию,
-                технологию и сортировку.</p></div>
+            <p class="section-intro">Карточки создаёт JavaScript из массива проектов. Найдите проект через поиск,
+                выберите категорию, технологию и сортировку.</p></div>
+        <!-- Лаба №13: поиск по проектам -->
+        <div class="project-search-box">
+            <label for="project-search">Поиск по названию, описанию и технологиям</label>
+            <div class="project-search-row">
+                <input type="search" id="project-search" placeholder="Например: React">
+                <button type="button" class="filter-button" id="clear-search">Очистить</button>
+            </div>
+        </div>
         <div class="portfolio-controls" aria-label="Фильтры портфолио">
             <div class="portfolio-filters" id="project-filters">
                 <button type="button" class="filter-button category active" data-category="all">Все</button>
@@ -147,7 +155,7 @@
         <div class="projects-grid" id="projects-list"></div>
         <div class="empty-state hidden" id="empty-state">
             <p class="empty-title">Ничего не найдено</p>
-            <p>Для такого сочетания категории и технологии проектов нет. Попробуйте выбрать другие фильтры.</p>
+            <p>По такому запросу и фильтрам проектов нет. Измените поиск или выберите другие фильтры.</p>
         </div>
         <p class="projects-count" id="count" aria-live="polite"></p>
         <div class="projects-more">

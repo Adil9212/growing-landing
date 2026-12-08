@@ -1000,11 +1000,13 @@ function updateEmptyState(projectsToCheck) {
 let category = 'all';
 let technology = 'all';
 let sortBy = 'default';
+let query = '';          // лаба 13: текст из поля поиска
 // limit объявлен выше (задание 13)
 
 function updateProjects() {
     // каждый шаг получает результат предыдущего
-    let result = filterProjects(projects, category);
+    let result = searchProjects(projects, query);      // лаба 13: сначала поиск
+    result = filterProjects(result, category);
     result = filterByTechnology(result, technology);
     result = sortProjects(result, sortBy);
 
@@ -1050,3 +1052,59 @@ showMoreBtn.addEventListener('click', showMore);
 
 // Первый вызов — после подключения всех событий
 updateProjects();
+
+
+// =====================================================
+// Лабораторная №13. Поиск, форма, RegExp и валидация
+// =====================================================
+// innerHTML, таймеры, Storage и Fetch не использую.
+
+
+// ===== Задание 1. Локальный репозиторий =====
+// Выполняется в терминале VS Code: git init, git status, git add ., git commit
+
+
+// ===== Задание 2. Поле поиска =====
+
+const searchInput = document.querySelector('#project-search');
+const clearSearchBtn = document.querySelector('#clear-search');
+
+searchInput.addEventListener('input', () => {
+    query = searchInput.value;
+    limit = 4;                       // новый запрос — снова первые 4
+    updateProjects();
+});
+
+clearSearchBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    query = '';                      // событие input само не сработает
+    limit = 4;
+    updateProjects();
+});
+
+
+// ===== Задания 3 и 4. searchProjects() =====
+// Сначала искал только по title (задание 3),
+// потом добавил description и technologies (задание 4).
+
+function searchProjects(projectsToSearch, query = '') {
+    const text = query.trim().toLowerCase();
+
+    return projectsToSearch.filter((project) =>
+        project.title.toLowerCase().includes(text) ||
+        project.description.toLowerCase().includes(text) ||
+        project.technologies.some((tech) => tech.toLowerCase().includes(text))
+    );
+}
+// Пустая строка есть в любой строке, поэтому при пустом запросе вернутся все проекты.
+
+console.log('Поиск "coffee": ' + searchProjects(projects, 'coffee').length);       // по названию
+console.log('Поиск "баланса": ' + searchProjects(projects, 'баланса').length);     // по описанию
+console.log('Поиск " REACT ": ' + searchProjects(projects, ' REACT ').length);     // по технологии
+console.log('Поиск "xyz": ' + searchProjects(projects, 'xyz').length);             // 0
+console.log('Пустой запрос: ' + searchProjects(projects, '').length);              // 12
+
+
+// ===== Задание 5. Единое обновление =====
+// Переменная query объявлена в лабе 12 рядом с category и technology,
+// а в updateProjects() первым шагом вызывается searchProjects().
