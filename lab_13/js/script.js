@@ -1108,3 +1108,27 @@ console.log('Пустой запрос: ' + searchProjects(projects, '').length)
 // ===== Задание 5. Единое обновление =====
 // Переменная query объявлена в лабе 12 рядом с category и technology,
 // а в updateProjects() первым шагом вызывается searchProjects().
+
+
+// ===== Задание 6. Форма обратной связи =====
+// HTML формы в index.html (секция #contact), стили в конце css/styles.css.
+
+const contactForm = document.querySelector('#contact-form');
+const nameInput = document.querySelector('#contact-name');
+const emailInput = document.querySelector('#contact-email');
+const phoneInput = document.querySelector('#contact-phone');
+const serviceSelect = document.querySelector('#contact-service');
+const messageInput = document.querySelector('#contact-message');
+const agreementInput = document.querySelector('#contact-agreement');
+const formFeedback = document.querySelector('#form-feedback');
+
+
+// ===== Задание 7. Получение данных =====
+
+contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();                        // страница не перезагружается
+
+    const formData = new FormData(contactForm);
+    const data = Object.fromEntries(formData);     // ключи = атрибуты name
+    console.log(data);
+});

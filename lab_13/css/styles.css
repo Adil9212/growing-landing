@@ -2248,3 +2248,70 @@ body.dark .project-tag {
 body.dark .project-search-row input {
     background: #1f2031
 }
+
+
+/* ===== Лаба №13. Форма обратной связи ===== */
+.contact-form input, .contact-form select, .contact-form textarea {
+    width: 100%;
+    min-width: 0;
+    font: inherit
+}
+
+.contact-form select {
+    border: 1px solid #57546e;
+    border-radius: .7rem;
+    padding: 1rem;
+    background: #302e49;
+    color: white
+}
+
+.contact-form textarea {
+    resize: vertical
+}
+
+.contact-form select:focus-visible, .contact-form input[type="checkbox"]:focus-visible {
+    outline: 2px solid #b6a3ff;
+    outline-offset: 2px
+}
+
+.contact-form .agreement {
+    display: flex;
+    align-items: center;
+    gap: .6rem
+}
+
+.contact-form .agreement input {
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 0;
+    flex-shrink: 0
+}
+
+.contact-form .message-count {
+    margin: 0;
+    font-size: .75rem;
+    text-align: right
+}
+
+/* ошибка — красная рамка, правильно — зелёная; текст ошибки есть под полем */
+.contact-form .invalid {
+    border-color: #ff7a7a;
+    box-shadow: 0 0 0 1px #ff7a7a
+}
+
+.contact-form .valid {
+    border-color: #5fd39a;
+    box-shadow: 0 0 0 1px #5fd39a
+}
+
+.contact-form #form-feedback {
+    margin: 0;
+    color: #8ff0bc;
+    font-weight: 700
+}
+
+@media (max-width: 48rem) {
+    .contact-grid {
+        grid-template-columns: minmax(0, 1fr)
+    }
+}
