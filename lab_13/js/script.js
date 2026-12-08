@@ -1285,3 +1285,32 @@ function clearFormStyles() {
     oldDigits = '';
 }
 // Общая проверка дописана в тот же обработчик submit (задание 7).
+
+
+// ===== Задание 14. Кнопки «Заказать» в услугах =====
+
+// значения совпадают с option value в select, порядок как в developer.services
+const serviceValues = ['landing', 'layout', 'interactive', 'webapp'];
+const serviceCards = document.querySelectorAll('#services-list .service-card');
+
+serviceCards.forEach((card, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.classList.add('order-button');
+    button.textContent = 'Заказать';
+    button.dataset.service = serviceValues[index];       // атрибут data-service
+
+    button.addEventListener('click', () => {
+        serviceSelect.value = button.dataset.service;
+        validateService();                               // убираем старую ошибку
+        contactForm.scrollIntoView({ behavior: 'smooth' });
+        nameInput.focus({ preventScroll: true });        // чтобы фокус не прервал прокрутку
+    });
+
+    card.appendChild(button);
+});
+
+
+// ===== Задание 15. GitHub =====
+// git remote add origin ..., git branch -M main, git push -u origin main
+// Описание проекта — в README.md
