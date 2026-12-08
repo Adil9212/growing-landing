@@ -1,4 +1,10 @@
+# настройки редакторов
 .vscode/
+.idea/
+
+# служебные файлы системы
 .DS_Store
 Thumbs.db
+
+# зависимости
 node_modules/
