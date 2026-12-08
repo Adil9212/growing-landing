@@ -82,7 +82,7 @@ console.log('После --: ' + skills);
 
 // Number(): строка '5' -> число 5
 const bonus = Number('5');
-console.log("Number('5') + 2: " + (bonus + 2));                // 7
+console.log("('5') + 2: " + (bonus + 2));                // 7
 
 // String(): число -> строка
 const monthsText = String(months);

@@ -1948,9 +1948,7 @@ button {
 
 /* ===== Лабораторная №9: бейджи навыков ===== */
 .skills-box {
-    margin-top: 1.6rem;
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--border)
+    margin: 1.2rem 0
 }
 
 .skills-title {

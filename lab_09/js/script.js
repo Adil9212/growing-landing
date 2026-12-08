@@ -19,6 +19,8 @@ const developer = {
     isAvailable: true
 };
 
+
+
 console.log('Имя: ' + developer.name);
 console.log('Профессия: ' + developer.position);
 
@@ -71,7 +73,7 @@ console.log('Месяцев обучения: ' + developer['monthsLearning']);
 // ===== Задание 7. Добавляем свойства =====
 
 developer.status = 'Учусь и работаю';
-developer.contacts['telegram'] = '@student_demo';
+developer.contacts['telegram'] = '@student';
 
 console.log('Статус: ' + developer.status);
 console.log('Telegram: ' + developer.contacts['telegram']);

@@ -71,7 +71,7 @@ console.log('Месяцев обучения: ' + developer['monthsLearning']);
 // ===== Задание 7. Добавляем свойства =====
 
 developer.status = 'Учусь и работаю';
-developer.contacts['telegram'] = '@student_demo';
+developer.contacts['telegram'] = '@student';
 
 console.log('Статус: ' + developer.status);
 console.log('Telegram: ' + developer.contacts['telegram']);
@@ -131,6 +131,8 @@ document.querySelector('#developer-email').textContent = 'Email: ' + developer.c
 document.querySelector('#stat-projects').textContent = developer.projectCount;
 document.querySelector('#stat-experience').textContent = developer.monthsLearning;
 // #stat-skills не трогаю, он остаётся как был
+
+
 
 
 // ===== Задание 15. Статус =====

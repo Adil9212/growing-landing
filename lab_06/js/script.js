@@ -3,10 +3,11 @@
 
 console.log('Growing Landing: JavaScript подключён');
 
-// Этот файл подключён и к index.html, и к about.html.
+// Этот файл подключён и к index.html, и к about.html
 // На главной нет элементов профиля, поэтому код ниже
-// выполняется только на странице about.html (там есть #student-name).
-if (document.querySelector('#student-name')) {
+// выполняется только на странице about.html (там есть #student-name)
+
+// if (document.querySelector('#student-name')) {
 
     // ===== Задание 1. Динамическая страница «Обо мне» =====
 
@@ -115,8 +116,10 @@ if (document.querySelector('#student-name')) {
     // Сначала читаем текст элемента, потом заменяем
     const roleElement = document.querySelector('#student-role');
     console.log('Текст до изменения: ' + roleElement.textContent);
+
     roleElement.textContent = profession;
     console.log('Текст после изменения: ' + roleElement.textContent);
+    
 
     document.querySelector('#sentence-plus').textContent = sentence1;
     document.querySelector('#sentence-template').textContent = sentence2;
@@ -139,4 +142,3 @@ if (document.querySelector('#student-name')) {
     // NaN (Not a Number — «не число»): слово «Привет» нельзя
     // превратить в число, поэтому Number() вернул NaN.
     console.log("Number('Привет'): " + Number('Привет'));
-}
