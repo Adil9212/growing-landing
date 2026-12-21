@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Проверка LocalStorage — лаба 14, задание 2</title>
+</head>
+<body>
+<h1>Проверка LocalStorage</h1>
+<p>Откройте эту страницу через Live Server по адресу <b>localhost</b>, а основной сайт по адресу <b>127.0.0.1</b>.
+    Это разные origin, поэтому clear() не тронет настройки сайта.</p>
+<p>Результаты смотрите в консоли (F12).</p>
+
+<script>
+    // то, что осталось после прошлой загрузки страницы
+    console.log('После перезагрузки demo = ' + localStorage.getItem('demo'));
+
+    // clear() выполняем только на localhost, чтобы не стереть настройки сайта
+    if (location.hostname === 'localhost') {
+        localStorage.setItem('demo', '42');
+        localStorage.setItem('name', 'Adil');
+        console.log('getItem: ' + localStorage.getItem('demo'));      // 42
+        console.log('key(0): ' + localStorage.key(0));
+        console.log('length: ' + localStorage.length);                // 2
+
+        localStorage.removeItem('demo');
+        console.log('После removeItem: ' + localStorage.getItem('demo'));   // null
+
+        localStorage.clear();
+        console.log('После clear, length: ' + localStorage.length);  // нули делается выводится в консоль
+
+        localStorage.setItem('demo', '42');   // должно сохраниться после F5
+    } else {
+        console.log('Откройте страницу через localhost');
+    }
+</script>
+</body>
+</html>
