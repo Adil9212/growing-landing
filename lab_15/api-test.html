@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка HTTP-методов</title>
+</head>
+<body>
+<h1>HTTP-методы JSONPlaceholder</h1>
+<p>Откройте Console и Network (F12), потом нажмите кнопку.</p>
+<button type="button" id="run">Выполнить запросы</button>
+<p id="result" role="status"></p>
+
+<script type="module">
+    import { demo } from './js/demo-api.js';
+
+    const result = document.querySelector('#result');
+
+    document.querySelector('#run').addEventListener('click', async () => {
+        result.textContent = 'Запросы выполняются...';
+        try {
+            await demo();
+            result.textContent = 'Готово. Ответы в Console.';
+        } catch (err) {
+            result.textContent = 'Ошибка: ' + err.message;
+        }
+    });
+</script>
+</body>
+</html>

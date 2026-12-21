@@ -1120,7 +1120,7 @@ const phoneInput = document.querySelector('#contact-phone');
 const serviceSelect = document.querySelector('#contact-service');
 const messageInput = document.querySelector('#contact-message');
 const agreementInput = document.querySelector('#contact-agreement');
-const formFeedback = document.querySelector('#form-feedback');
+const formFeedback = document.querySelector('#form-feedback'); h
 
 
 // ===== Задание 7. Получение данных =====
@@ -1173,6 +1173,7 @@ function showResult(input, error, message) {
 // ===== Задание 8. Имя =====
 
 const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;   // буквы, между словами пробел или дефис
+
 
 function validateName() {
     const name = nameInput.value.trim();
